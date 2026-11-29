@@ -274,6 +274,68 @@ function stop(proc) {
       JSON.stringify(savedLocalizedEvent && savedLocalizedEvent.payload));
 
     await page.click('#authClose');
+
+    /* 경보 기록 내보내기는 실제 경보만 포함하고 카메라 상태 이벤트는 제외한다. */
+    await page.evaluate(() => {
+      const state = window.BeachWatch.state;
+      window.__eventsBeforeExportCheck = state.events;
+      state.events = [
+        {
+          at: '2026-01-01T00:00:00.000Z', message: 'Camera 1 alert test', kind: 'warn',
+          level: 'alert', count: 2, camera: 'Camera 1', i18nKey: 'eventAlert',
+          i18nVars: { camera: 'Camera 1', levelKey: 'levelAlert', count: 2 }
+        },
+        {
+          at: '2026-01-01T00:00:01.000Z', message: 'Camera 1 · Camera signal lost', kind: 'warn',
+          camera: 'Camera 1', i18nKey: 'eventCameraLost', i18nVars: { camera: 'Camera 1' }
+        },
+        {
+          at: '2026-01-01T00:00:02.000Z', message: 'Thermal sensor status', kind: 'info',
+          i18nKey: 'thermalEventDetected', i18nVars: { temperature: '36.5' }
+        }
+      ];
+      window.applyLanguage('ko');
+    });
+    await page.evaluate(() => window.applyLanguage('en'));
+    await page.waitForFunction(() => document.querySelector('#eventLog').textContent.includes('Camera 1'),
+      null, { timeout: 4000 });
+    await page.evaluate(() => window.applyLanguage('zh'));
+    await page.waitForFunction(() => document.querySelector('#eventLog').textContent.includes('摄像头 1'),
+      null, { timeout: 4000 });
+    check('경보기록의 카메라 이름 다국어 번역', true);
+    await page.evaluate(() => window.applyLanguage('ko'));
+    const eventDownloadPromise = page.waitForEvent('download');
+    await page.click('#exportEvents');
+    const eventDownload = await eventDownloadPromise;
+    const downloadedEvents = fs.readFileSync(await eventDownload.path(), 'utf8').replace(/^\uFEFF/, '');
+    const downloadedRows = downloadedEvents.trim().split(/\r?\n/);
+    check('경보기록 내려받기에 경보만 포함', downloadedRows.length === 2 &&
+      downloadedRows[1].includes('카메라 1') && !downloadedEvents.includes('Camera signal lost') &&
+      !downloadedEvents.includes('Thermal sensor status'), downloadedRows.length + '행');
+    await page.evaluate(() => {
+      window.BeachWatch.state.events = window.__eventsBeforeExportCheck;
+      delete window.__eventsBeforeExportCheck;
+      window.applyLanguage('ko');
+    });
+
+    /* 시스템 상태의 기본 카메라 이름도 언어 전환을 따라간다. */
+    await page.evaluate(() => window.BeachWatch.addCamera({ kind: 'sim', name: 'Camera 1' }));
+    await page.evaluate(() => window.applyLanguage('ko'));
+    await page.waitForFunction(() => document.querySelector('#diagLog').textContent.includes('카메라 1'),
+      null, { timeout: 4000 });
+    await page.evaluate(() => window.applyLanguage('en'));
+    await page.waitForFunction(() => document.querySelector('#diagLog').textContent.includes('Camera 1'),
+      null, { timeout: 4000 });
+    await page.evaluate(() => window.applyLanguage('zh'));
+    await page.waitForFunction(() => document.querySelector('#diagLog').textContent.includes('摄像头 1'),
+      null, { timeout: 4000 });
+    check('시스템 상태의 카메라 이름 다국어 번역', true);
+    await page.evaluate(() => {
+      const camera = window.BeachWatch.state.cameras.find(item => item.name === 'Camera 1');
+      if (camera) window.BeachWatch.removeCamera(camera.id);
+      window.applyLanguage('ko');
+    });
+
     await page.click('#runSelfTest');
     await page.evaluate(() => {
       window.setStatusError('cameraPermissionHelp');

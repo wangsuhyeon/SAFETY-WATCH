@@ -1827,12 +1827,33 @@ function tr(key, variables, trackTranslation) {
 }
 
 function formatI18nMessage(key, variables, prefix, suffix) {
-  const values = Object.assign({}, variables || {});
+  const values = localizeCameraVariables(variables);
   if (values.reasonKey) values.reason = tr(values.reasonKey, null, false);
   if (values.roleKey) values.role = tr(values.roleKey, null, false);
   if (values.levelKey) values.level = tr(values.levelKey, null, false);
   const message = tr(key, values, false);
-  return String(prefix || '') + message + String(suffix || '');
+  return localizeCameraText(prefix) + message + localizeCameraText(suffix);
+}
+
+function localizeCameraName(value) {
+  const name = String(value == null ? '' : value);
+  const match = name.match(/^(?:카메라|Camera|摄像头)\s+(\d+)$/);
+  return match ? tr('camDefaultName', { n: match[1] }, false) : name;
+}
+
+function localizeCameraVariables(variables) {
+  const values = Object.assign({}, variables || {});
+  ['camera', 'name'].forEach(key => {
+    if (values[key] != null) values[key] = localizeCameraName(values[key]);
+  });
+  return values;
+}
+
+function localizeCameraText(value) {
+  return String(value == null ? '' : value).replace(
+    /(^|[\s·—:])(?:카메라|Camera|摄像头)\s+(\d+)(?=$|[\s·—:])/g,
+    (match, prefix, number) => prefix + tr('camDefaultName', { n: number }, false)
+  );
 }
 
 function localizeLegacyEvent(message) {
@@ -2070,7 +2091,7 @@ const Diagnostics = {
         : line.stamp;
       p.textContent = stamp + '  ' + (line.i18nKey
         ? formatI18nMessage(line.i18nKey, line.i18nVars || {}, line.i18nPrefix, line.i18nSuffix)
-        : line.message);
+        : localizeCameraText(line.message));
       box.append(p);
     });
   },
@@ -5363,11 +5384,20 @@ function renderEventLog() {
 function exportEvents() {
   if (!state.events.length) { Diagnostics.log(tr('noEventsToExport'), 'warn'); return; }
   const header = 'timestamp,camera,level,count,dwell_seconds,message\n';
-  const rows = state.events.map(e => [
-    e.at, '"' + String(e.camera || '').replace(/"/g, '""') + '"',
-    e.level || '', e.count == null ? '' : e.count, e.dwell == null ? '' : e.dwell,
-    '"' + String(e.message).replace(/"/g, '""') + '"'
-  ].join(',')).join('\n');
+  const alerts = state.events.filter(isAlertHistoryEvent);
+  if (!alerts.length) { Diagnostics.log(tr('noEventsToExport'), 'warn'); return; }
+  const rows = alerts.map(e => {
+    const payload = e.payload && typeof e.payload === 'object' ? e.payload : {};
+    const camera = localizeCameraName(e.camera || payload.camera || '');
+    const level = e.level || payload.level || (['watch', 'alert', 'critical'].includes(e.kind) ? e.kind : '');
+    const count = e.count == null ? payload.count : e.count;
+    const dwell = e.dwell == null ? payload.dwell : e.dwell;
+    return [
+      e.at, '"' + String(camera).replace(/"/g, '""') + '"',
+      level, count == null ? '' : count, dwell == null ? '' : dwell,
+      '"' + String(formatEventRecord(e)).replace(/"/g, '""') + '"'
+    ].join(',');
+  }).join('\n');
   const blob = new Blob(['﻿' + header + rows], { type: 'text/csv;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
@@ -5375,6 +5405,16 @@ function exportEvents() {
   link.download = 'beach-watch-events-' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-') + '.csv';
   document.body.append(link); link.click(); link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function isAlertHistoryEvent(entry) {
+  if (!entry || typeof entry !== 'object') return false;
+  const payload = entry.payload && typeof entry.payload === 'object' ? entry.payload : {};
+  const key = entry.i18nKey || payload.i18nKey;
+  if (key === 'eventAlert' || key === 'thermalEventRisk') return true;
+  const level = entry.level || payload.level;
+  return ['watch', 'alert', 'critical'].includes(level) ||
+    ['watch', 'alert', 'critical'].includes(entry.kind);
 }
 
 
