@@ -214,9 +214,15 @@ async function rateLimit(req, res, next, prefix, windowMs, maximum) {
   if (row.count > maximum) return fail(res, 429, 'RATE_LIMIT', '시도가 너무 많습니다. 잠시 후 다시 시도하세요.');
   next();
 }
-async function loginRateLimit(req, res, next) {
-  return rateLimit(req, res, next, 'auth', LOGIN_WINDOW_MS, LOGIN_MAX_PER_WINDOW);
+function authRateLimit(action) {
+  return async function (req, res, next) {
+    return rateLimit(req, res, next, 'auth:' + action, LOGIN_WINDOW_MS, LOGIN_MAX_PER_WINDOW);
+  };
 }
+const signupRateLimit = authRateLimit('signup');
+const loginRateLimit = authRateLimit('login');
+const resetQuestionRateLimit = authRateLimit('reset-question');
+const resetVerifyRateLimit = authRateLimit('reset-verify');
 async function eventRateLimit(req, res, next) {
   return rateLimit(req, res, next, 'events', 60000, 240);
 }
@@ -295,7 +301,7 @@ app.get('/api/health', async (req, res) => {
 /* (제거됨: Render는 SMTP 465/587 아웃바운드를 차단, HTTPS 443만 허용 확인) */
 
 /* 회원가입 — 계정을 만들고 바로 세션을 발급한다. */
-app.post('/api/auth/signup', loginRateLimit, async (req, res) => {
+app.post('/api/auth/signup', signupRateLimit, async (req, res) => {
   const { name, email, password, passwordConfirm, question, answer } = req.body || {};
 
   if (!name || String(name).trim().length < 2) return fail(res, 400, 'INVALID_NAME', '이름은 2자 이상 입력하세요.');
@@ -426,7 +432,7 @@ app.post('/api/auth/password/change', requireAuth, async (req, res) => {
 });
 
 /* 비밀번호 찾기 1단계 — 보안 질문 반환 */
-app.post('/api/auth/reset/question', loginRateLimit, async (req, res) => {
+app.post('/api/auth/reset/question', resetQuestionRateLimit, async (req, res) => {
   const { email } = req.body || {};
   if (!email || !EMAIL_RE.test(String(email))) return fail(res, 400, 'INVALID_EMAIL', '올바른 이메일 주소를 입력하세요.');
 
@@ -440,7 +446,7 @@ app.post('/api/auth/reset/question', loginRateLimit, async (req, res) => {
 });
 
 /* 비밀번호 찾기 2단계 — 보안 질문 답변 확인 후 재설정 */
-app.post('/api/auth/reset/verify', loginRateLimit, async (req, res) => {
+app.post('/api/auth/reset/verify', resetVerifyRateLimit, async (req, res) => {
   const { email, answer, newPassword, newpassword } = req.body || {};
   const secret = newPassword || newpassword;
 

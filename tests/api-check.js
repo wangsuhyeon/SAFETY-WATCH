@@ -157,6 +157,22 @@ function stop(proc) {
     const qMiss = await call('POST', '/api/auth/reset/question', { email: 'nope' + stamp + '@example.com' });
     check('미가입 이메일 거부 (404)', qMiss.status === 404, 'status=' + qMiss.status);
 
+    /* 비밀번호 찾기 요청은 로그인 시도 제한을 소진하지 않아야 한다. */
+    let questionRateLimited = null;
+    for (let i = 0; i < 25 && !questionRateLimited; i++) {
+      const attempt = await call('POST', '/api/auth/reset/question', { email: USER.email });
+      if (attempt.status === 429) questionRateLimited = attempt;
+    }
+    check('질문 조회는 자체 IP 제한 적용', !!questionRateLimited &&
+      questionRateLimited.data.code === 'RATE_LIMIT',
+      questionRateLimited ? 'status=' + questionRateLimited.status : '제한 미발생');
+
+    const loginAfterQuestionLimit = await call('POST', '/api/auth/login', {
+      email: USER.email, password: 'newpass9999'
+    });
+    check('질문 조회 제한이 로그인에 영향 없음', loginAfterQuestionLimit.status === 200,
+      'status=' + loginAfterQuestionLimit.status);
+
     const badAnswer = await call('POST', '/api/auth/reset/verify', {
       email: USER.email, answer: '서해', newPassword: 'resetpass11'
     });

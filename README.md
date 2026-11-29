@@ -45,22 +45,20 @@ npm install
 npm start
 ```
 
-브라우저에서 <http://localhost:3000> 을 엽니다. 서버는 같은 주소에서 웹 화면과 `/api/*` 계정 API를 함께 제공합니다. 서버를 시작하면 `data/beachwatch.db`가 생성됩니다. 포트를 바꾸려면 `.env.example`을 참고해 `.env`에 `PORT=8080`처럼 지정하세요.
+브라우저에서 <http://localhost:3000> 을 엽니다. 서버는 같은 주소에서 웹 화면과 `/api/*` 계정 API를 함께 제공합니다. 로컬 기본값은 `data/beachwatch.db`의 SQLite입니다. 포트를 바꾸려면 `.env.example`을 참고해 `.env`에 `PORT=8080`처럼 지정하세요.
 
 서버 상태는 <http://localhost:3000/api/health> 에서 확인할 수 있습니다.
 
 ### Render 단독 배포
 
 현재 접속 주소: https://safety-watch-oh5o.onrender.com/
-Render의 Node.js 서버가 웹 화면과 /api/* 계정 API를 함께 제공합니다. 별도 정적 호스팅이나 외부 DB 키는 필요하지 않습니다.
+Render의 Node.js 서버가 웹 화면과 `/api/*` 계정 API를 함께 제공합니다. 운영 계정 데이터는 Supabase PostgreSQL에 저장합니다.
 
-기존 서비스: 수정한 코드를 연결된 Git 저장소에 올리고 Render에서 재배포합니다.
-Build command: npm ci / Start command: npm start / Health check: /api/health
-로컬 기본 DB 경로는 data/beachwatch.db이며 BW_DB로 바꿀 수 있습니다.
+운영 Render 서비스의 Environment에 `SUPABASE_DB_URL`을 설정해야 합니다. Supabase 프로젝트의 PostgreSQL 연결 URI를 값으로 사용하며, 이 값은 비밀 정보이므로 GitHub에 올리거나 공개하지 마세요. 서버는 `SUPABASE_DB_URL`이 있으면 PostgreSQL 드라이버와 `lib/schema.postgres.sql`을 사용하고, 없으면 SQLite로 실행됩니다. 운영 확인은 <https://safety-watch-oh5o.onrender.com/api/health> 에서 `"db":"postgres"` 응답을 확인하세요.
 
-무료 서비스의 로컬 SQLite는 절전·재시작·재배포 시 사라질 수 있습니다. 현재 로그인 성공이 계정 영구 보존을 의미하지는 않습니다.
-저장소의 render.yaml은 유료 서버와 /var/data 영구 디스크를 사용하는 선택 구성입니다. 무료 서비스 사용 시 해당 Blueprint를 그대로 생성하지 마세요.
-이번 정리에서는 기존 Render 서비스 설정과 DB 파일을 변경하지 않았습니다.
+Render Free 웹 서비스의 로컬 파일 시스템은 영구 저장소가 아닙니다. 따라서 운영 계정 데이터를 SQLite에 저장하지 말고, 안정적인 Supabase 프로젝트의 `SUPABASE_DB_URL`을 계속 사용하세요. Render 서비스가 재시작되거나 재배포되어도 같은 Supabase 데이터베이스를 바라보면 계정 데이터는 유지됩니다. Render Environment에서 DB 연결 값을 바꾸면 다른 데이터베이스를 보게 될 수 있습니다.
+
+Render에 배포할 때는 Build command `npm ci`, Start command `npm start`, Health check path `/api/health`를 사용합니다. 저장소의 `render.yaml`은 Supabase 연결값을 Render Environment에서 수동으로 설정하도록 구성되어 있으며, 실제 비밀 값은 포함하지 않습니다.
 
 ## 첫 감시 설정
 
@@ -75,7 +73,16 @@ Build command: npm ci / Start command: npm start / Health check: /api/health
 
 ## 회원가입 및 서버 연결
 
-회원가입·로그인·비밀번호 재설정은 `server.js`의 API와 SQLite가 실행 중이어야 작동합니다. GitHub Pages 같은 정적 호스팅에 파일만 올린 경우 계정 API가 없으므로 가입할 수 없습니다. Render의 Node.js 웹 서비스로 화면과 API를 함께 실행하세요.
+회원가입·로그인·비밀번호 재설정은 `server.js`의 API가 실행 중이어야 작동합니다. GitHub Pages 같은 정적 호스팅에 파일만 올린 경우 계정 API가 없으므로 가입할 수 없습니다. Render의 Node.js 웹 서비스로 화면과 API를 함께 실행하고, 운영에서는 `SUPABASE_DB_URL`로 Supabase PostgreSQL을 연결하세요. SQLite는 연결값이 없는 로컬 개발 환경의 기본값입니다.
+
+Supabase 연결 설정:
+
+1. Supabase 프로젝트에서 PostgreSQL 연결 URI를 확인합니다.
+2. Render 대시보드의 `safety-watch` 서비스 → **Environment**에서 `SUPABASE_DB_URL`을 설정합니다. 연결 URI는 저장소에 커밋하지 않습니다.
+3. 서비스를 재배포한 뒤 `/api/health`의 `db` 값이 `postgres`인지 확인합니다.
+4. Render의 Free 로컬 디스크를 계정 데이터 보관에 사용하지 않습니다. Supabase 프로젝트와 연결 URI를 계속 동일하게 유지하세요.
+
+SQLite에서 Supabase로 DB를 전환해도 기존 SQLite 계정과 이벤트가 자동 복사되지는 않습니다. 기존 데이터가 필요하면 별도 백업·마이그레이션을 진행해야 합니다.
 
 서버가 제공하는 API는 다음과 같습니다.
 
@@ -96,7 +103,7 @@ Build command: npm ci / Start command: npm start / Health check: /api/health
 3. `http://localhost:3000/api/health`를 열어 JSON 응답을 확인하고, 페이지도 `http://localhost:3000`에서 엽니다.
 4. 정적 미리보기 서버나 `file://` 주소에서 열었다면 위 주소로 다시 접속합니다.
 
-계정 비밀번호와 보안 질문 답변은 서버에서 해시해 저장하며, 브라우저에는 HttpOnly 세션 쿠키를 발급합니다. 로그인은 연속 5회 실패하면 15분간 잠기고, IP별 로그인 시도 횟수도 제한됩니다. 첫 번째로 가입한 계정은 자동으로 관리자 역할을 받습니다. 운영 환경에 공개하기 전에는 HTTPS, 백업, 데이터 보관 정책, 운영 서버 보안 설정을 갖추세요.
+계정 비밀번호와 보안 질문 답변은 서버에서 해시해 저장하며, 브라우저에는 HttpOnly 세션 쿠키를 발급합니다. 로그인은 연속 5회 실패하면 15분간 잠기며, 로그인·가입·비밀번호 찾기 요청은 작업별 IP 제한을 적용합니다. 첫 번째로 가입한 계정은 자동으로 관리자 역할을 받습니다. 운영 Supabase 프로젝트의 백업과 접근 권한도 관리하세요.
 
 ## 아키텍처와 사용 스택
 
@@ -107,10 +114,10 @@ Build command: npm ci / Start command: npm start / Health check: /api/health
 | 계정 UI | `js/auth.js` |
 | 감지 모델 | TensorFlow.js 4.22.0, COCO-SSD 2.2.3 (브라우저에서 CDN 로드) |
 | 웹 서버·API | Node.js, Express 4 |
-| 데이터베이스 | Node.js `node:sqlite`의 SQLite |
+| 데이터베이스 | 운영: Supabase PostgreSQL (`SUPABASE_DB_URL`), 로컬 기본값: Node.js `node:sqlite` |
 | 열화상 연동 | Web Serial API + `arduino/mlx90640_thermal_beachwatch.ino` |
 
-서버는 정적 화면과 `/api/auth/*` 등 API를 한 포트에서 제공합니다. SQLite 파일은 기본적으로 `data/beachwatch.db`이며 `BW_DB` 환경 변수로 경로를 바꿀 수 있습니다. `.env`와 데이터베이스 파일은 저장소에 커밋하지 않습니다.
+서버는 정적 화면과 `/api/auth/*` 등 API를 한 포트에서 제공합니다. 운영에서는 `SUPABASE_DB_URL`로 Supabase PostgreSQL을 선택하며, `DATABASE_URL`도 대체 연결 변수로 지원합니다. 둘 다 없으면 SQLite 파일을 사용하며 기본 경로는 `data/beachwatch.db`, 변경 변수는 `BW_DB`입니다. `.env`, DB 연결 URI, 데이터베이스 파일은 저장소에 커밋하지 않습니다.
 
 ## 프로젝트 구조
 
