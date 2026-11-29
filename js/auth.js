@@ -45,6 +45,13 @@
   };
 
   const PRESET_QUESTIONS = ['authQuestionPet', 'authQuestionFood', 'authQuestionSchool', 'authQuestionTrip', 'authQuestionNick'];
+  const LEGACY_QUESTION_LABELS = {
+    authQuestionPet: ['가장 좋아하는 바다는?', 'Favourite sea?', '最喜欢的海是？'],
+    authQuestionFood: ['가장 좋아하는 음식은?', 'Favourite food?', '最喜欢的食物是？'],
+    authQuestionSchool: ['졸업한 초등학교 이름은?', 'Name of your elementary school?', '毕业的小学名称是？'],
+    authQuestionTrip: ['가장 기억에 남는 여행지는?', 'Most memorable travel destination?', '最难忘的旅行地是？'],
+    authQuestionNick: ['어릴 적 별명은?', 'Childhood nickname?', '小时候的昵称是？']
+  };
 
   const state = {
     user: null,
@@ -159,7 +166,7 @@
     if (els.accountEmail) els.accountEmail.textContent = user.email;
     if (els.accountCreated) els.accountCreated.textContent = formatDate(user.createdAt);
     if (els.accountLastLogin) els.accountLastLogin.textContent = formatDate(user.lastLoginAt);
-    if (els.accountQuestion) els.accountQuestion.textContent = user.question || tr('authNever', '—');
+    if (els.accountQuestion) els.accountQuestion.textContent = localizeQuestion(user.question) || tr('authNever', '—');
   }
 
   function applyUser(user) {
@@ -331,6 +338,14 @@
     els.signupCustomWrap.hidden = els.signupQuestion.value !== '__custom';
   }
 
+  function localizeQuestion(question) {
+    const value = String(question || '');
+    if (PRESET_QUESTIONS.includes(value)) return tr(value, value);
+
+    const legacyKey = PRESET_QUESTIONS.find(key => LEGACY_QUESTION_LABELS[key].includes(value));
+    return legacyKey ? tr(legacyKey, value) : value;
+  }
+
   /* 비밀번호 ↔ 비밀번호 확인 실시간 대조 — 다르면 즉시 문구를 보여준다. */
   function refreshPwMatch() {
     if (!els.signupPwMatch) return;
@@ -353,8 +368,7 @@
     if (els.signupQuestion.value === '__custom') {
       return els.signupQuestionCustom ? els.signupQuestionCustom.value.trim() : '';
     }
-    const option = els.signupQuestion.selectedOptions && els.signupQuestion.selectedOptions[0];
-    return option ? option.textContent.trim() : '';
+    return PRESET_QUESTIONS.includes(els.signupQuestion.value) ? els.signupQuestion.value : '';
   }
 
   async function refreshSession() {
@@ -485,7 +499,7 @@
       const data = await api('/api/auth/reset/question', { body: { email } });
       state.resetEmail = data.email || email;
       state.resetQuestion = data.question || '';
-      if (els.resetQuestionText) els.resetQuestionText.textContent = state.resetQuestion;
+      if (els.resetQuestionText) els.resetQuestionText.textContent = localizeQuestion(state.resetQuestion);
       if (els.resetStep1Form) els.resetStep1Form.hidden = true;
       if (els.resetStep2Form) els.resetStep2Form.hidden = false;
       fieldError(els.resetError2, '');
@@ -676,6 +690,9 @@
     try {
       const observer = new MutationObserver(() => {
         renderHeader();
+        if (els.resetQuestionText && state.resetQuestion) {
+          els.resetQuestionText.textContent = localizeQuestion(state.resetQuestion);
+        }
         if (!state.user) return;
         renderAccount();
         updateDashboardChrome();

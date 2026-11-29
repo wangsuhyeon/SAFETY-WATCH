@@ -141,6 +141,33 @@ function stop(proc) {
       afterSignup.accountVisible && afterSignup.name === 'UI 점검자' &&
       afterSignup.question === QUESTION,
       JSON.stringify({ name: afterSignup.name, question: afterSignup.question }));
+    await page.evaluate(() => window.applyLanguage('en'));
+    await page.waitForFunction(() => document.querySelector('#accountQuestion').textContent === 'Favourite sea?',
+      null, { timeout: 4000 });
+    check('언어 변경 시 계정 보안 질문 번역', true);
+    await page.evaluate(() => window.applyLanguage('ko'));
+    await page.waitForFunction(() => document.querySelector('#accountQuestion').textContent === '가장 좋아하는 바다는?',
+      null, { timeout: 4000 });
+    await page.evaluate(() => {
+      window.AuthUI.state.user.question = '가장 좋아하는 바다는?';
+      window.applyLanguage('en');
+    });
+    await page.waitForFunction(() => document.querySelector('#accountQuestion').textContent === 'Favourite sea?',
+      null, { timeout: 4000 });
+    check('기존 한국어 질문도 언어 변경 시 번역', true);
+    await page.evaluate(async () => {
+      await window.AuthUI.refresh();
+      window.applyLanguage('ko');
+    });
+    await page.waitForFunction(() => document.querySelector('#accountQuestion').textContent === '가장 좋아하는 바다는?',
+      null, { timeout: 4000 });
+    await page.evaluate(() => window.applyLanguage('zh'));
+    await page.waitForFunction(() => document.querySelector('#accountQuestion').textContent === '最喜欢的海是？',
+      null, { timeout: 4000 });
+    check('중국어 전환 시 계정 보안 질문 번역', true);
+    await page.evaluate(() => window.applyLanguage('ko'));
+    await page.waitForFunction(() => document.querySelector('#accountQuestion').textContent === '가장 좋아하는 바다는?',
+      null, { timeout: 4000 });
     check('프로필에 역할 배지 없음 (관리자 문구 삭제)', afterSignup.roleBadge === null, '');
     check('가입일 표시 (DB 값)', afterSignup.created && afterSignup.created.length > 0, afterSignup.created);
 
@@ -151,7 +178,7 @@ function stop(proc) {
     /* 4. DB 저장 확인 (관리자 API — 첫 가입자이므로 admin) */
     const users = await page.evaluate(async () => (await fetch('/api/users')).json());
     const saved = (users.users || []).find(u => u.email === EMAIL);
-    check('DB(users 테이블)에 계정 저장', !!saved && saved.role === 'admin' && saved.question === QUESTION,
+    check('DB(users 테이블)에 번역 키로 계정 저장', !!saved && saved.role === 'admin' && saved.question === 'authQuestionPet',
       JSON.stringify(saved && { role: saved.role, question: saved.question }));
 
     /* 4-b. 감지·경보 이벤트가 DB에 저장되고 계정 화면에 보인다 */
@@ -293,6 +320,20 @@ function stop(proc) {
     await page.waitForFunction(() => !document.querySelector('#resetStep2Form').hidden, null, { timeout: 8000 });
     const shownQuestion = await page.textContent('#resetQuestionText');
     check('보안 질문 표시', shownQuestion.trim() === QUESTION, shownQuestion);
+    await page.evaluate(() => window.applyLanguage('en'));
+    await page.waitForFunction(() => document.querySelector('#resetQuestionText').textContent === 'Favourite sea?',
+      null, { timeout: 4000 });
+    check('언어 변경 시 비밀번호 찾기 질문 번역', true);
+    await page.evaluate(() => window.applyLanguage('ko'));
+    await page.waitForFunction(() => document.querySelector('#resetQuestionText').textContent === '가장 좋아하는 바다는?',
+      null, { timeout: 4000 });
+    await page.evaluate(() => window.applyLanguage('zh'));
+    await page.waitForFunction(() => document.querySelector('#resetQuestionText').textContent === '最喜欢的海是？',
+      null, { timeout: 4000 });
+    check('중국어 전환 시 비밀번호 찾기 질문 번역', true);
+    await page.evaluate(() => window.applyLanguage('ko'));
+    await page.waitForFunction(() => document.querySelector('#resetQuestionText').textContent === '가장 좋아하는 바다는?',
+      null, { timeout: 4000 });
 
     await page.fill('#resetAnswer', ANSWER);
     await page.fill('#resetNewPassword', 'resetpass123');
