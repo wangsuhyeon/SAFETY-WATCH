@@ -290,6 +290,10 @@ function stop(proc) {
           camera: 'Camera 1', i18nKey: 'eventCameraLost', i18nVars: { camera: 'Camera 1' }
         },
         {
+          at: '2026-01-01T00:00:01.500Z', message: 'Camera 1 · SYSTEM_STATUS_INCLUDED', kind: 'info',
+          camera: 'Camera 1'
+        },
+        {
           at: '2026-01-01T00:00:02.000Z', message: 'Thermal sensor status', kind: 'info',
           i18nKey: 'thermalEventDetected', i18nVars: { temperature: '36.5' }
         }
@@ -309,9 +313,10 @@ function stop(proc) {
     const eventDownload = await eventDownloadPromise;
     const downloadedEvents = fs.readFileSync(await eventDownload.path(), 'utf8').replace(/^\uFEFF/, '');
     const downloadedRows = downloadedEvents.trim().split(/\r?\n/);
-    check('경보기록 내려받기에 경보만 포함', downloadedRows.length === 2 &&
-      downloadedRows[1].includes('카메라 1') && !downloadedEvents.includes('Camera signal lost') &&
-      !downloadedEvents.includes('Thermal sensor status'), downloadedRows.length + '행');
+    check('경보기록 내려받기에 경보·상태 이벤트 모두 포함', downloadedRows.length === 5 &&
+      downloadedEvents.includes('카메라 1') && downloadedEvents.includes('SYSTEM_STATUS_INCLUDED') &&
+      !downloadedEvents.includes('Camera signal lost') && downloadedRows.some(row => row.includes('열화상')),
+      downloadedRows.length + '행');
     await page.evaluate(() => {
       window.BeachWatch.state.events = window.__eventsBeforeExportCheck;
       delete window.__eventsBeforeExportCheck;

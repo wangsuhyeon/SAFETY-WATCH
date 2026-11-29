@@ -1894,7 +1894,7 @@ function localizeLegacyEvent(message) {
   if (match) return formatI18nMessage('thermalEventRisk', { count: Number(match[1]), temperature: match[2] });
   match = text.match(/^\[열화상 감지\] 생체 열원\(([\d.]+)°C\)/);
   if (match) return formatI18nMessage('thermalEventDetected', { temperature: match[1] });
-  return text;
+  return localizeCameraText(text);
 }
 
 function formatEventRecord(entry) {
@@ -5384,9 +5384,7 @@ function renderEventLog() {
 function exportEvents() {
   if (!state.events.length) { Diagnostics.log(tr('noEventsToExport'), 'warn'); return; }
   const header = 'timestamp,camera,level,count,dwell_seconds,message\n';
-  const alerts = state.events.filter(isAlertHistoryEvent);
-  if (!alerts.length) { Diagnostics.log(tr('noEventsToExport'), 'warn'); return; }
-  const rows = alerts.map(e => {
+  const rows = state.events.map(e => {
     const payload = e.payload && typeof e.payload === 'object' ? e.payload : {};
     const camera = localizeCameraName(e.camera || payload.camera || '');
     const level = e.level || payload.level || (['watch', 'alert', 'critical'].includes(e.kind) ? e.kind : '');
@@ -5405,16 +5403,6 @@ function exportEvents() {
   link.download = 'beach-watch-events-' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-') + '.csv';
   document.body.append(link); link.click(); link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-function isAlertHistoryEvent(entry) {
-  if (!entry || typeof entry !== 'object') return false;
-  const payload = entry.payload && typeof entry.payload === 'object' ? entry.payload : {};
-  const key = entry.i18nKey || payload.i18nKey;
-  if (key === 'eventAlert' || key === 'thermalEventRisk') return true;
-  const level = entry.level || payload.level;
-  return ['watch', 'alert', 'critical'].includes(level) ||
-    ['watch', 'alert', 'critical'].includes(entry.kind);
 }
 
 
