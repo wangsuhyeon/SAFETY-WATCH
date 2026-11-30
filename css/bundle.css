@@ -325,7 +325,7 @@
     .source-pane{display:none;gap:8px;padding:16px;border:1px solid #d1e5e3;border-radius:16px;background:#f7fdfc}
     .source-pane.on{display:grid}
     .source-pane label{display:grid;gap:6px;font-size:13px;font-weight:700}
-    .source-pane input[type=text],.source-pane input[type=url],.source-pane select{width:100%;min-height:42px;padding:10px 12px;border:1px solid #bfd9da;border-radius:12px;background:#fff;font:400 13px Arial;color:var(--ink)}
+    .source-pane input[type=text],.source-pane input[type=email],.source-pane input[type=url],.source-pane select{width:100%;min-height:42px;padding:10px 12px;border:1px solid #bfd9da;border-radius:12px;background:#fff;font:400 13px Arial;color:var(--ink)}
     .source-pane small{color:#698088;font-size:11.5px;line-height:1.5;font-weight:400}
     .source-pane code{padding:1px 5px;border-radius:5px;background:#e7f3f2;font:11px ui-monospace,Menlo,monospace}
     .dialog-error{display:none;padding:10px 12px;border:1px solid #f0b6ae;border-radius:12px;background:#fff2f0;color:#a33a2d;font-size:12.5px}
