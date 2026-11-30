@@ -395,17 +395,15 @@ Object.assign(I18N.ko, {
   contactOnDuty:'근무 중', contactOffDuty:'대기', contactToggle:'근무 상태 전환',
   contactDialogTitle:'수신자 등록', contactDialogEditTitle:'수신자 수정', contactSave:'저장',
   fieldName:'이름', fieldRole:'역할 · 담당 구역', fieldPhone:'휴대폰', fieldEmail:'이메일',
-  fieldWebhook:'웹훅 URL (선택)', fieldMinLevel:'수신 시작 등급',
+  fieldMinLevel:'수신 시작 등급',
   levelAlertOnly:'경고 이상', levelCriticalOnly:'긴급만',
   fieldAlertMessage:"경고 문구 (선택)", fieldAlertMessageHelp:"비워 두면 기본 경고문을 보냅니다. {camera}, {level}, {count}, {seconds}를 사용할 수 있습니다.",
-  fieldWebhookHelp:'브라우저만으로는 문자·이메일을 자동 발송할 수 없습니다. 실제 통보는 <b>웹훅</b>으로 보냅니다 — Slack·Discord·사내 서버 등 POST를 받는 주소를 넣으면 경보 시 JSON이 전송됩니다. 휴대폰·이메일을 입력해 두면 경보 창에서 한 번에 전화·문자·메일을 걸 수 있는 버튼이 생깁니다.',
+  fieldEmailHelp:'경보를 이메일로 자동 발송합니다. 휴대폰은 경보 창의 원터치 전화·문자 버튼에 사용됩니다.',
   errContactName:'이름을 입력하세요.',
-  errContactWebhook:'웹훅 주소는 http:// 또는 https:// 로 시작해야 합니다.',
-  errContactChannel:'휴대폰·이메일·웹훅 중 최소 하나는 입력해야 합니다.',
+  errContactEmail:'이메일 주소를 입력하세요. 이메일은 자동 경보 수신에 필요합니다.',
   contactAdded:'수신자 {name} 등록됨', contactUpdated:'수신자 {name} 수정됨', contactRemoved:'수신자 {name} 삭제됨',
   contactDutyOn:'{name} 근무 시작', contactDutyOff:'{name} 대기 전환',
-  notifySent:'{name}에게 알림 발송', notifyWebhookOk:'{name} 웹훅 전송 성공',
-  notifyWebhookFail:'{name} 웹훅 전송 실패 — {reason} (CORS 허용 또는 중계 서버가 필요할 수 있습니다)',
+  notifySent:'{name}에게 알림 발송',
   notifyNoRecipients:'근무 중인 수신자가 없어 화면 경보만 표시합니다',
   notifyTestSent:'{name}에게 테스트 알림을 보냈습니다',
   toastRecipients:'수신: {names}',
@@ -446,17 +444,15 @@ Object.assign(I18N.en, {
   contactOnDuty:'On duty', contactOffDuty:'Standby', contactToggle:'Toggle duty status',
   contactDialogTitle:'Add recipient', contactDialogEditTitle:'Edit recipient', contactSave:'Save',
   fieldName:'Name', fieldRole:'Role · assigned zone', fieldPhone:'Mobile', fieldEmail:'Email',
-  fieldWebhook:'Webhook URL (optional)', fieldMinLevel:'Notify from severity',
+  fieldMinLevel:'Notify from severity',
   levelAlertOnly:'ALERT and above', levelCriticalOnly:'CRITICAL only',
   fieldAlertMessage:"Alert message (optional)", fieldAlertMessageHelp:"Leave blank for the default message. Use {camera}, {level}, {count}, and {seconds}.",
-  fieldWebhookHelp:'A browser alone cannot send SMS or email. Real delivery goes out over a <b>webhook</b> — give any address that accepts a POST (Slack, Discord, your own server) and the alert is sent as JSON. Filling in a mobile number or email adds one-tap call / SMS / mail buttons to the alert popup.',
+  fieldEmailHelp:'Alerts are sent automatically to this email address. A phone number adds one-tap call and SMS buttons to the alert popup.',
   errContactName:'Enter a name.',
-  errContactWebhook:'A webhook address must start with http:// or https://.',
-  errContactChannel:'Provide at least one of mobile, email, or webhook.',
+  errContactEmail:'Enter an email address to receive automatic alerts.',
   contactAdded:'Recipient {name} added', contactUpdated:'Recipient {name} updated', contactRemoved:'Recipient {name} deleted',
   contactDutyOn:'{name} is on duty', contactDutyOff:'{name} moved to standby',
-  notifySent:'Notified {name}', notifyWebhookOk:'{name} webhook delivered',
-  notifyWebhookFail:'{name} webhook failed — {reason} (the endpoint may need CORS enabled, or a relay server)',
+  notifySent:'Notified {name}',
   notifyNoRecipients:'No recipient is on duty — showing the on-screen alert only',
   notifyTestSent:'Test alert sent to {name}',
   toastRecipients:'Recipients: {names}',
@@ -648,15 +644,12 @@ Object.assign(I18N.ko, {
   addContact:'＋ 담당자 등록', editContact:'수정', removeContact:'삭제', testContact:'시험 발송',
   contactDialogTitle:'담당자 등록', contactDialogEditTitle:'담당자 수정',
   fieldRole:'역할 · 담당 구역',
-  fieldWebhook:'알림 보낼 서버 주소 (선택)', fieldMinLevel:'언제부터 받을까요',
+  fieldMinLevel:'언제부터 받을까요',
   levelAlertOnly:'경고부터', levelCriticalOnly:'긴급만',
   fieldAlertMessage:"경고 문구 (선택)", fieldAlertMessageHelp:"비워 두면 기본 경고문을 보냅니다. {camera}, {level}, {count}, {seconds}를 사용할 수 있습니다.",
-  fieldWebhookHelp:'문자·알림 자동 발송은 <b>알림 서버 주소</b>로 보내고, 이메일은 수신자의 이메일 주소로 <b>자동 발송</b>됩니다 — 카카오톡·Slack·사내 서버 등 알림을 받아 주는 주소를 넣으면 위험 상황이 자동으로 전달됩니다. 휴대폰·이메일을 적어 두면 경보 창에 전화·문자·메일 버튼이 생겨 한 번에 연결할 수 있습니다.',
-  errContactWebhook:'서버 주소는 http:// 또는 https:// 로 시작해야 합니다.',
-  errContactChannel:'휴대폰·이메일·서버 주소 중 최소 하나는 입력해 주세요.',
+  fieldEmailHelp:'경보를 이메일로 자동 발송합니다. 휴대폰은 경보 창의 원터치 전화·문자 버튼에 사용됩니다.',
+  errContactEmail:'이메일 주소를 입력하세요. 이메일은 자동 경보 수신에 필요합니다.',
   contactAdded:'{name} 님을 등록했습니다', contactUpdated:'{name} 님 정보를 수정했습니다', contactRemoved:'{name} 님을 삭제했습니다',
-  notifyWebhookOk:'{name} 님에게 자동 전송 성공',
-  notifyWebhookFail:'{name} 님 자동 전송 실패 — {reason} (받는 서버에서 외부 접속 허용이 필요할 수 있습니다)',
   notifyNoRecipients:'근무 중인 담당자가 없어 화면 경보만 표시합니다',
   toastRecipients:'받는 사람: {names}',
   testAlertBody:'[시험] 알림 연결이 잘 되는지 확인하는 메시지입니다. 실제 상황이 아닙니다.',
@@ -834,15 +827,12 @@ Object.assign(I18N.en, {
   addContact:'＋ Add person', editContact:'Edit', removeContact:'Delete', testContact:'Send test',
   contactDialogTitle:'Add a person', contactDialogEditTitle:'Edit person',
   fieldRole:'Role · assigned area',
-  fieldWebhook:'Alert server address (optional)', fieldMinLevel:'Alert from',
+  fieldMinLevel:'Alert from',
   levelAlertOnly:'ALERT and up', levelCriticalOnly:'URGENT only',
   fieldAlertMessage:"Alert message (optional)", fieldAlertMessageHelp:"Leave blank for the default message. Use {camera}, {level}, {count}, and {seconds}.",
-  fieldWebhookHelp:'SMS delivery goes over an <b>alert server address</b>, while email is sent <b>automatically</b> to the recipient\'s email address — any address that accepts alerts (your own server, Slack, a messaging integration) receives the danger alert automatically. Adding a mobile number or email puts call / SMS / mail buttons in the alert popup for one-tap contact.',
-  errContactWebhook:'The server address must start with http:// or https://.',
-  errContactChannel:'Enter at least one of mobile, email, or server address.',
+  fieldEmailHelp:'Alerts are sent automatically to this email address. A phone number adds one-tap call and SMS buttons to the alert popup.',
+  errContactEmail:'Enter an email address to receive automatic alerts.',
   contactAdded:'{name} added', contactUpdated:'{name} updated', contactRemoved:'{name} deleted',
-  notifyWebhookOk:'Auto-sent to {name}',
-  notifyWebhookFail:'Auto-send to {name} failed — {reason} (the receiving server may need to allow outside access)',
   notifyNoRecipients:'Nobody is on duty — showing the on-screen alert only',
   toastRecipients:'Sent to: {names}',
   testAlertBody:'[TEST] Checking that alerts arrive. This is not a real incident.',
@@ -1265,20 +1255,16 @@ I18N.zh = {
   contactOnDuty:'值班中', contactOffDuty:'待命', contactToggle:'切换值班状态',
   contactDialogTitle:'登记负责人', contactDialogEditTitle:'修改负责人', contactSave:'保存',
   fieldName:'姓名', fieldRole:'职责 · 负责区域', fieldPhone:'手机', fieldEmail:'邮箱',
-  fieldWebhook:'接收通知的服务器地址（可选）',
   fieldMinLevel:'从哪一级开始接收',
   levelAlertOnly:'警告及以上', levelCriticalOnly:'仅紧急',
   fieldAlertMessage:"警报内容（可选）", fieldAlertMessageHelp:"留空以使用默认内容。可使用 {camera}、{level}、{count} 和 {seconds}。",
-  fieldWebhookHelp:'短信通过<b>通知服务器地址</b>发送，邮件会<b>自动发送</b>到收件人的邮箱地址 — 填入任何能接收通知的地址（自建服务器、Slack、消息推送对接等），危险情况就会自动送达。填写手机和邮箱后，警报窗口会出现拨号／短信／邮件按钮，可一键联系。',
+  fieldEmailHelp:'警报会自动发送到此邮箱。填写手机号后，警报窗口还会提供一键拨号和短信按钮。',
   errContactName:'请输入姓名。',
-  errContactWebhook:'服务器地址必须以 http:// 或 https:// 开头。',
-  errContactChannel:'手机、邮箱、服务器地址中至少填写一项。',
+  errContactEmail:'请输入用于接收自动警报的邮箱地址。',
   contactAdded:'已登记 {name}', contactUpdated:'已修改 {name} 的信息',
   contactRemoved:'已删除 {name}',
   contactDutyOn:'{name} 开始值班', contactDutyOff:'{name} 转为待命',
   notifySent:'已通知 {name}',
-  notifyWebhookOk:'已成功自动发送给 {name}',
-  notifyWebhookFail:'向 {name} 自动发送失败 — {reason}（接收服务器可能需要允许外部访问）',
   notifyNoRecipients:'没有正在值班的负责人，仅显示屏幕警报',
   notifyTestSent:'已向 {name} 发送测试通知',
   toastRecipients:'接收人：{names}',
@@ -1606,8 +1592,6 @@ const CONFIG = {
   /* 스트림 정지 감시 — 죽은 영상이 마지막 프레임으로 얼어붙은 채
      'LIVE' 로 보이는 것이 이 시스템에서 가장 위험한 실패다. */
   streamStallMs: 6000,
-  /* 알림 전송 */
-  webhookTimeoutMs: 5000,
   /* 음성 안내 — 같은 상황을 이 간격보다 자주 읽지 않는다 */
   voiceRepeatMs: 9000,
   /* 경보 스냅샷 — 메모리에만 남는다. 최근 몇 건만 이미지를 들고 있는다. */
@@ -2819,7 +2803,7 @@ const OfflineCache = {
     return response;
   },
 
-  /** 모델 로드 구간에서만 fetch 를 감싼다. 감시 중 웹훅 전송 같은 다른
+  /** 모델 로드 구간에서만 fetch 를 감싼다. 감시 중 이메일 전송 같은 다른
    *  요청까지 캐시에 걸리면 안 되므로 범위를 좁게 유지한다. */
   patchFetch() {
     if (this.patched || !this.supported || typeof window.fetch !== 'function') return;
@@ -2996,7 +2980,7 @@ function buildVoiceMessage(camera, level, count, dwellSeconds) {
    경보가 뜬 순간의 화면을 작게 잘라 경보 기록에 붙인다.
 
    개인정보: 이 이미지는 메모리에만 있고 저장·전송되지 않는다. 새로고침하면
-   사라지며, 웹훅으로도 보내지 않는다(웹훅 본문은 여전히 텍스트뿐이다).
+   사라지며, 이메일로도 보내지 않는다(이메일 본문은 텍스트뿐이다).
    ══════════════════════════════════════════════════════════════════ */
 const snapshotCanvas = document.createElement('canvas');
 
@@ -4819,11 +4803,11 @@ function raiseAlert(camera, level, count, dwellSeconds) {
 /* ══════════════════════════════════════════════════════════════════
    15-b. 알림 수신자 — 경보를 화면 밖의 사람에게 실제로 보낸다
    ──────────────────────────────────────────────────────────────────
-   브라우저만으로는 문자·이메일을 자동 발송할 수 없다. 그래서 통보 경로를
-   셋으로 나눴다.
-     1) 브라우저 알림  — 관제 PC에서 탭이 가려져 있어도 뜬다
-     2) 웹훅 POST      — Slack·Discord·사내 서버 등 실제 전달 경로
-     3) 원터치 연결    — 경보 창의 전화/문자/메일 버튼 (사람이 누른다)
+   이메일은 FormSubmit을 통해 자동 발송하고, 전화·문자는 담당자가 직접
+   경보 창의 원터치 버튼을 누른다.
+      1) 브라우저 알림  — 관제 PC에서 탭이 가려져 있어도 뜬다
+      2) 이메일 발송    — FormSubmit을 통해 수신자에게 자동 전달
+      3) 원터치 연결    — 경보 창의 전화/문자 버튼 (사람이 누른다)
    무엇이 자동이고 무엇이 사람 손을 거치는지 화면에 그대로 밝힌다.
    ══════════════════════════════════════════════════════════════════ */
 
@@ -4838,21 +4822,14 @@ function normalizeContact(input) {
 
   const phone = String(input.phone || '').trim();
   const email = String(input.email || '').trim();
-  const webhook = String(input.webhook || '').trim();
-  if (!phone && !email && !webhook) return { error: 'errContactChannel' };
-
-  if (webhook) {
-    let parsed;
-    try { parsed = new URL(webhook); } catch (e) { return { error: 'errContactWebhook' }; }
-    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return { error: 'errContactWebhook' };
-  }
+  if (!email) return { error: 'errContactEmail' };
 
   return {
     contact: {
       id: input.id || ('ct' + (++contactSeq)),
       name,
       role: String(input.role || '').trim(),
-      phone, email, webhook,
+      phone, email,
       messageTemplate: String(input.messageTemplate || '').trim().slice(0, 300),
       minLevel: input.minLevel === 'critical' ? 'critical' : 'alert',
       onDuty: input.onDuty !== false,
@@ -4864,7 +4841,7 @@ function normalizeContact(input) {
 function persistContacts() {
   store.set(contactStorageKey(), JSON.stringify(state.contacts.map(c =>
     ({ id: c.id, name: c.name, role: c.role, phone: c.phone, email: c.email,
-       webhook: c.webhook, messageTemplate: c.messageTemplate,
+       messageTemplate: c.messageTemplate,
        minLevel: c.minLevel, onDuty: c.onDuty }))));
 }
 
@@ -4880,6 +4857,8 @@ function restoreContacts() {
         if (n > contactSeq) contactSeq = n;
       }
     });
+    /* Rewrite old contact records without legacy webhook fields. */
+    persistContacts();
   } catch (e) { /* 손상된 저장값은 무시한다 */ }
 }
 
@@ -4890,7 +4869,7 @@ function contactsForLevel(level, contacts) {
   return list.filter(c => c.onDuty && rank >= LEVEL_RANK[c.minLevel]);
 }
 
-/** 웹훅으로 보낼 본문. 받는 쪽이 파싱하기 쉽도록 평평한 구조로 둔다. */
+/** 경보·시험 이메일에 사용할 공통 메시지 데이터. */
 function buildAlertPayload(camera, level, count, dwellSeconds, contact, isTest) {
   const riskTypes = camera && camera.riskTypeCounts;
   const peopleInZone = riskTypes ? riskTypes.person : count;
@@ -4920,37 +4899,6 @@ function buildAlertPayload(camera, level, count, dwellSeconds, contact, isTest) 
     timestamp: new Date().toISOString()
   };
 }
-
-function sendWebhook(contact, payload) {
-  if (!contact.webhook) return Promise.resolve(false);
-  /* Content-Type 을 application/json 으로 두면 브라우저가 먼저 OPTIONS
-     사전 요청을 보내는데, Slack·Discord 웹훅은 여기에 응답하지 않아 실제
-     경보가 전부 실패한다. text/plain 은 사전 요청이 없고 받는 쪽은
-     본문 JSON 을 그대로 읽는다.
-     그리고 응답 없는 서버에 요청이 무한정 매달리지 않도록 시간 제한을 둔다. */
-  const options = {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-    body: JSON.stringify(payload),
-    mode: 'cors',
-    keepalive: true
-  };
-  try {
-    if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) {
-      options.signal = AbortSignal.timeout(CONFIG.webhookTimeoutMs);
-    }
-  } catch (e) { /* 구형 브라우저는 시간 제한 없이 진행 */ }
-  return fetch(contact.webhook, options).then(response => {
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    Diagnostics.log(tr('notifyWebhookOk', { name: contact.name }), 'ok');
-    return true;
-  }).catch(error => {
-    /* 대부분은 수신 서버의 CORS 설정 때문이다. 조용히 삼키지 않고 이유를 남긴다. */
-    Diagnostics.log(tr('notifyWebhookFail', { name: contact.name, reason: error.message }), 'error');
-    return false;
-  });
-}
-
 
 /* ============================================================
    45b-email-formsubmit.js
@@ -5088,9 +5036,7 @@ function notifyRecipients(camera, level, levelLabel, count, dwellSeconds, isTest
     }
     Diagnostics.log(tr(isTest ? 'notifyTestSent' : 'notifySent', { name: contact.name }), 'info');
     const payload = buildAlertPayload(camera, level, count, dwellSeconds, contact, isTest);
-    if (contact.webhook) sendWebhook(contact, payload);
-    /* 이메일 주소가 있으면 FormSubmit 으로 실제로 메일을 보낸다. */
-    if (contact.email) sendEmail(contact, payload);
+    sendEmail(contact, payload);
   });
   if (!targets.length && !isTest) Diagnostics.log(tr('notifyNoRecipients'), 'warn');
   return targets;
@@ -5180,7 +5126,7 @@ function renderContacts() {
 
     const meta = document.createElement('div');
     meta.className = 'meta';
-    meta.textContent = [contact.phone, contact.email, contact.webhook].filter(Boolean).join(' · ') || '—';
+    meta.textContent = [contact.phone, contact.email].filter(Boolean).join(' · ') || '—';
     row.append(meta);
 
     const badges = document.createElement('div');
@@ -5189,7 +5135,6 @@ function renderContacts() {
     level.textContent = tr(contact.minLevel === 'critical' ? 'levelCriticalOnly' : 'levelAlertOnly');
     if (contact.minLevel === 'critical') level.className = 'crit';
     badges.append(level);
-    if (contact.webhook) { const w = document.createElement('span'); w.textContent = 'WEBHOOK'; badges.append(w); }
     if (contact.phone) { const t = document.createElement('span'); t.textContent = 'TEL'; badges.append(t); }
     if (contact.email) { const e = document.createElement('span'); e.textContent = 'MAIL'; badges.append(e); }
     row.append(badges);
@@ -5222,7 +5167,6 @@ function openContactDialog(id) {
   $('#contactRole').value = contact ? contact.role : '';
   $('#contactPhone').value = contact ? contact.phone : '';
   $('#contactEmail').value = contact ? contact.email : '';
-  $('#contactWebhook').value = contact ? contact.webhook : '';
   $('#contactAlertMessage').value = contact ? (contact.messageTemplate || '') : '';
   $('#contactMinLevel').value = contact ? contact.minLevel : 'alert';
   $('#contactTitle').textContent = tr(contact ? 'contactDialogEditTitle' : 'contactDialogTitle');
@@ -5238,7 +5182,6 @@ function saveContact(event) {
     role: $('#contactRole').value,
     phone: $('#contactPhone').value,
     email: $('#contactEmail').value,
-    webhook: $('#contactWebhook').value,
     messageTemplate: $('#contactAlertMessage').value,
     minLevel: $('#contactMinLevel').value,
     onDuty: editingContactId ? (state.contacts.find(c => c.id === editingContactId) || {}).onDuty !== false : true
@@ -6836,12 +6779,14 @@ SelfTest.add('그리기: 손떨림 억제 간격이 설정되어 있다', () =>
 /* — 알림 수신자 — */
 SelfTest.add('수신자: 이름이 없으면 등록 거부', () =>
   normalizeContact({ name: '', phone: '01000000000' }).error === 'errContactName' || 'accepted empty name');
-SelfTest.add('수신자: 연락 수단이 하나도 없으면 거부', () =>
-  normalizeContact({ name: '홍길동' }).error === 'errContactChannel' || 'accepted no channel');
-SelfTest.add('수신자: 잘못된 웹훅 주소 거부', () =>
-  normalizeContact({ name: '홍길동', webhook: 'ftp://x/y' }).error === 'errContactWebhook' || 'accepted bad webhook');
+SelfTest.add('수신자: 이메일이 없으면 등록 거부', () =>
+  normalizeContact({ name: '홍길동', phone: '01000000000' }).error === 'errContactEmail' || 'accepted without email');
+SelfTest.add('수신자: 저장 객체에서 웹훅 설정을 제외', () => {
+  const r = normalizeContact({ name: '홍길동', email: 'staff@example.com', webhook: 'https://old.example/hook' });
+  return (r.contact && !Object.prototype.hasOwnProperty.call(r.contact, 'webhook')) || 'webhook retained';
+});
 SelfTest.add('수신자: 정상 입력은 등록된다', () => {
-  const r = normalizeContact({ name: '홍길동', role: '1구역', phone: '010-1234-5678', minLevel: 'critical' });
+  const r = normalizeContact({ name: '홍길동', role: '1구역', phone: '010-1234-5678', email: 'staff@example.com', minLevel: 'critical' });
   return (r.contact && r.contact.minLevel === 'critical' && r.contact.onDuty === true) || 'normalize failed';
 });
 SelfTest.add('수신자: 긴급만 받는 사람은 경고에서 제외된다', () => {
@@ -6858,7 +6803,7 @@ SelfTest.add('수신자: 대기 중인 사람에게는 보내지 않는다', () 
   const list = [{ name: 'A', onDuty: false, minLevel: 'alert' }];
   return contactsForLevel('critical', list).length === 0 || 'sent to off-duty';
 });
-SelfTest.add('수신자: 웹훅 본문에 필수 항목이 모두 들어간다', () => {
+SelfTest.add('수신자: 알림 데이터에 필수 항목이 모두 들어간다', () => {
   const payload = buildAlertPayload({ name: 'CAM1', zoneMode: 'polygon' }, 'critical', 2, 7,
     { name: '홍길동', role: '1구역' }, false);
   const required = ['type', 'level', 'site', 'camera', 'peopleInZone', 'dwellSeconds', 'recipient', 'message', 'timestamp'];
@@ -7114,7 +7059,7 @@ SelfTest.add('저장: 경계선은 이름이 아니라 카메라 id로 저장된
 
 SelfTest.add('알림: 시험 발송은 실제 경보의 중복 방지 시계를 건드리지 않는다', () => {
   const backup = state.contacts;
-  const c = normalizeContact({ name: '점검용', phone: '01000000000', minLevel: 'alert', onDuty: true });
+  const c = normalizeContact({ name: '점검용', phone: '01000000000', email: 'test@example.com', minLevel: 'alert', onDuty: true });
   state.contacts = [c];
   notifyRecipients(null, 'alert', 'ALERT', 1, 2, true, c);
   const ok = !c.lastSentAt && shouldSendNow(c, 'alert', Date.now());
@@ -7124,9 +7069,6 @@ SelfTest.add('알림: 시험 발송은 실제 경보의 중복 방지 시계를 
 
 SelfTest.add('설정: tfjs 대체 CDN이 준비되어 있다', () =>
   (Array.isArray(CONFIG.tfCdns) && CONFIG.tfCdns.length >= 2) || 'no tfjs fallback');
-
-SelfTest.add('설정: 웹훅에 시간 제한이 설정되어 있다', () =>
-  (CONFIG.webhookTimeoutMs > 0 && CONFIG.webhookTimeoutMs <= 15000) || 'webhook has no timeout');
 
 SelfTest.add('설정: 영상 정지 감시 시간이 합리적 범위', () =>
   (CONFIG.streamStallMs >= 3000 && CONFIG.streamStallMs <= 30000) || 'bad stall window');

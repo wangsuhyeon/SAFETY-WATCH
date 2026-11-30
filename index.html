@@ -266,13 +266,11 @@
           <label><span data-i18n="fieldRole">역할 · 담당 구역</span><input id="contactRole" type="text" maxlength="32" autocomplete="off" placeholder="예: 안전요원 · 1구역"></label>
         </div>
         <div class="grid2">
-          <label><span data-i18n="fieldPhone">휴대폰</span><input id="contactPhone" type="text" maxlength="24" autocomplete="off" placeholder="010-0000-0000"></label>
-          <label><span data-i18n="fieldEmail">이메일</span><input id="contactEmail" type="text" maxlength="64" autocomplete="off" placeholder="name@example.com"></label>
+          <label><span data-i18n="fieldPhone">휴대폰 (선택)</span><input id="contactPhone" type="text" maxlength="24" autocomplete="off" placeholder="010-0000-0000"></label>
+          <label><span data-i18n="fieldEmail">이메일</span><input id="contactEmail" type="email" maxlength="64" autocomplete="off" placeholder="name@example.com" required>
+            <small data-i18n="fieldEmailHelp">이메일 주소로 경보를 자동 발송합니다. 휴대폰은 경보 창의 원터치 전화·문자 버튼에 사용됩니다.</small>
+          </label>
         </div>
-        <label><span data-i18n="fieldWebhook">웹훅 URL (선택)</span>
-          <input id="contactWebhook" type="url" autocomplete="off" placeholder="https://hooks.example.com/beach-watch">
-          <small data-i18n="fieldWebhookHelp">문자·알림 자동 발송은 알림 서버 주소로 보내고, 이메일은 수신자의 이메일 주소로 자동 발송됩니다.</small>
-        </label>
         <label><span data-i18n="fieldAlertMessage">경고 문구 (선택)</span>
           <textarea id="contactAlertMessage" rows="3" maxlength="300" data-i18n-placeholder="contactAlertPlaceholder" placeholder="예: {camera}에 {count}명이 위험 구역에 있습니다."></textarea>
           <small data-i18n="fieldAlertMessageHelp">비워 두면 기본 경고문을 보냅니다. {camera}, {level}, {count}, {seconds}를 넣으면 상황 값으로 바뀝니다.</small>

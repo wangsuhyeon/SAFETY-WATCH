@@ -118,6 +118,9 @@ function check(name, ok, detail) {
     await browser.close(); server.close(); process.exit(1);
   }
 
+  check('웹훅 입력 UI 제거', await page.locator('#contactWebhook').count() === 0);
+  check('이메일 주소 필수 입력', await page.locator('#contactEmail').getAttribute('required') !== null);
+
   // 레고 시연 모드는 기본 OFF이고, 버튼을 누르면 aria 상태와 표시가 양방향으로 바뀐다.
   const legoMode = page.locator('#legoDemoMode');
   check('레고 시연 모드 기본 OFF', await legoMode.getAttribute('aria-pressed') === 'false');
