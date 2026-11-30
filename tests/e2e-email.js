@@ -144,9 +144,17 @@ function check(name, ok, detail) {
       const el = document.getElementById(id);
       const style = getComputedStyle(el);
       const rect = el.getBoundingClientRect();
-      return [rect.width, rect.height, style.borderRadius, style.borderTopWidth, style.borderTopColor, style.padding].join('|');
+      return { rect, style: [rect.width, rect.height, style.borderRadius, style.borderTopWidth, style.borderTopColor, style.padding].join('|') };
     }));
-  check('담당자 네 입력칸 모양 통일', new Set(contactInputStyles).size === 1, contactInputStyles.join(' / '));
+  const contactInputStyleValues = contactInputStyles.map(item => item.style);
+  const contactInputRects = contactInputStyles.map(item => item.rect);
+  check('담당자 네 입력칸 모양 통일', new Set(contactInputStyleValues).size === 1, contactInputStyleValues.join(' / '));
+  check('담당자 입력칸 행·열 위치 정렬',
+    contactInputRects[0].top === contactInputRects[1].top &&
+    contactInputRects[2].top === contactInputRects[3].top &&
+    contactInputRects[0].left === contactInputRects[2].left &&
+    contactInputRects[1].left === contactInputRects[3].left,
+    contactInputRects.map(rect => `${rect.left},${rect.top}`).join(' / '));
   await page.fill('#contactName', 'E2E 담당자');
   await page.fill('#contactEmail', 'e2e@example.com');
   await page.click('#contactSave');
