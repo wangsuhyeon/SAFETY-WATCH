@@ -139,6 +139,14 @@ function check(name, ok, detail) {
   // 2) 수신자 등록 (이름 + 이메일만, UI 조작) — Service ID 등 입력 없음
   await page.click('#settingsButton');
   await page.click('#addContact');
+  const contactInputStyles = await page.evaluate(() => ['contactName', 'contactRole', 'contactPhone', 'contactEmail']
+    .map(id => {
+      const el = document.getElementById(id);
+      const style = getComputedStyle(el);
+      const rect = el.getBoundingClientRect();
+      return [rect.width, rect.height, style.borderRadius, style.borderTopWidth, style.borderTopColor, style.padding].join('|');
+    }));
+  check('담당자 네 입력칸 모양 통일', new Set(contactInputStyles).size === 1, contactInputStyles.join(' / '));
   await page.fill('#contactName', 'E2E 담당자');
   await page.fill('#contactEmail', 'e2e@example.com');
   await page.click('#contactSave');
